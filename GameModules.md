@@ -55,3 +55,15 @@ this class has to parse the object data and serve it in a way the editor can dis
 - `ID_int` the object's id as integer
 - `ModelView_Pos` `ModelView_Rot` `ModelView_Scale` the transform of the object in the 3d view coordinates
 - `transform` the transform of the object in game units
+
+## Other classes
+These classes can extend the GameModule functionality and are not needed for a basic module
+
+### IPathObj
+This class is both an object and a list of objects, the objects it contains are its points, to draw the actual path the editor calls the `Points` getter which should return an array of points in the 3d view coordinates. Its children can be edited like a list from EditChildrenNode.
+
+### IEditingOptionsModule
+This shows a menu when clicking on the 3d view and pressing O.
+- `InitOptionsMenu(ref ContextMenuStrip baseMenu)` is called when the form is loaded, baseMenu is the options menu, you should add your buttons at the bottom
+- `OptionsMenuOpening(ILevelObj clickedObj)` is called before opening the menu, the parameter is the selected object
+the other functions are not implemented in the current release.
