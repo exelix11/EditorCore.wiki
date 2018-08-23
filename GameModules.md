@@ -42,3 +42,16 @@ This class should be able of decoding and encoding the level format.
 - `HighestID` must be set to the highest id found in the level, it's used and incremented by the editor when adding new objects, if unused stub it in the ILevelObj implementation
 - `HasList(string name)` usually returns objs.ContainsKey(name)
 - `FindListByObj(ILevelObj o)` returns the ObjList that contains the object, can return null.
+
+## IlevelObj implementation
+this class has to parse the object data and serve it in a way the editor can display.
+- `ReadOnly` if is true the object is not actually part of the level, it can't be selected nor dragged (example: mario kart tracks aren't part of the level, are implicitly loaded by the game)
+- `Prop` a dictionary containing the properties of the object, will be shown in the PropertyGrid
+- `this[string name]` a safe way of retrieving a property, if getting a non-existent property return null, if setting a non-existent property add it.
+- `Pos` `Rot` and `Scale` the transform of the object in game units
+- `ID` the object's id as string
+- `ModelName` the name that will be used for ConvertModelFile, can be different from Name in some games, if not just return Name.
+- `Properties` Legacy, should return Prop
+- `ID_int` the object's id as integer
+- `ModelView_Pos` `ModelView_Rot` `ModelView_Scale` the transform of the object in the 3d view coordinates
+- `transform` the transform of the object in game units
