@@ -28,7 +28,7 @@ When your class is completed you just need to add it to the manifest:
 public IFileHander[] Handlers { get; } = new IFileHander[] { new MyFileHandler() };
 ```
 
-#MenuExtensions
+# MenuExtensions
 The IMenuExtension interface is used to add items to the menus of the editor, these menus are always shown no matter the current GameModule, if you want to show a custom menu ONLY for your GameModule (eg. settings) this is not the way to implement it.\
 To implement a MenuExtension you must provide 3 ToolStripMenuItem arrays, each will be added to the relative ToolStrip in the main window.
 ```
