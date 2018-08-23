@@ -17,5 +17,13 @@ Here I'll explain the purpose of each property and function:
 - `FormLoaded()` called after the editor window is shown, here you should do your startup checks like setup your base models
 - `ParseArgs(string[] Args)` the editor form args are handled here
 - `LoadLevel(string path = null)` and `NewLevel(string path = null)` open or create a level, if the path is null should show an OpenFileDialog, return your ILevel implementation or null if the user cancelled
-- ``
-- ``
+- `CreateObjList(string name, IList<dynamic> baseList)` returns a new instance of your IObjList implementation, baseList is usually a list of objects 
+- `NewObject()` should show a dialog for creating a new instance of your implementation of ILevelObj, return null if the user cancels
+- `SaveLevel(ILevel level)` save the level (you should have stored the path of the loaded level)
+- `SaveLevelAs(ILevel level)` shows a SaveFileDialog and saves the level
+- `ConvertModelFile(string ObjName, string path)` converts a model from the game's format to obj, ObjName is the name of the object, finding the actual model path is the extension's job. path is where the obj should be saved. Returns false if the conversion failed
+- `GetPlaceholderModel(string ObjName, string ListName)` returns the name of a placeholder obj model for an object called ObjName and in the ListName list (the blue cubes in odyssey editor). Only the name is returned, the editor will assume the file is inside the `ModelsFolder` path.
+- `OpenLevelFile(string name, Stream file)` open a file inside the level files (a property of ILevelObj) if returns false a FileHandler will be used. Return false if unimplemented.
+- `AddObjList(ILevel level)` should show a dialog to add a new IObjList to the current level and return its name. Will never be called if `IsAddListSupported` is false
+- `EditChildrenNode(ILevelObj obj)` Is called to edit the children objects of an object, should call IEditorFormContext.EditList(<object list>) which will call GameModule.CreateObjList(<object list>)
+-`GetNewProperty(dynamic target)` returns a new property to be added to the target object (do not add it, it will be done by the editor). Item1 is the name Item2 is the property value
