@@ -26,4 +26,19 @@ Here I'll explain the purpose of each property and function:
 - `OpenLevelFile(string name, Stream file)` open a file inside the level files (a property of ILevelObj) if returns false a FileHandler will be used. Return false if unimplemented.
 - `AddObjList(ILevel level)` should show a dialog to add a new IObjList to the current level and return its name. Will never be called if `IsAddListSupported` is false
 - `EditChildrenNode(ILevelObj obj)` Is called to edit the children objects of an object, should call IEditorFormContext.EditList(<object list>) which will call GameModule.CreateObjList(<object list>)
--`GetNewProperty(dynamic target)` returns a new property to be added to the target object (do not add it, it will be done by the editor). Item1 is the name Item2 is the property value
+- `GetNewProperty(dynamic target)` returns a new property to be added to the target object (do not add it, it will be done by the editor). Item1 is the name Item2 is the property value
+
+## IObjList implementation
+Usually it's enough to implement List<ILevelObj>. It's constructor should handle tha game's format. \
+`ApplyChanges()` should be called when saving.
+
+## ILevel implementation
+This class should be able of decoding and encoding the level format.
+
+- `LevelFiles` is a dictionary<name,data> of files included in the level, can be null if unused.
+- `objs` is a dictionary<list name, IObjList> and contains the objects
+- `LoadedLevelData` is never used by the editor, can be used to store the raw level data
+- `FilePath` is never used by the editor, can be used to store the file path
+- `HighestID` must be set to the highest id found in the level, it's used and incremented by the editor when adding new objects, if unused stub it in the ILevelObj implementation
+- `HasList(string name)` usually returns objs.ContainsKey(name)
+- `FindListByObj(ILevelObj o)` returns the ObjList that contains the object, can return null.
