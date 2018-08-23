@@ -1,5 +1,5 @@
 # GameModules
-GameModules are the hardest plugin to implement, their job is to open and save levels, instantiate new objects and properties. A GameModule to work needs at least three other classes: ILevelObj, ILevel and IObjList implementations. These interfaces are used to excange data with the editor window.
+GameModules are the hardest plugin to implement, their job is to open and save levels, instantiate new objects and properties. A GameModule to work needs at least three other classes: ILevelObj, ILevel and IObjList implementations. These interfaces are used to exchange data with the editor window.
 This page will offer a limited explaination, it's better to use the [Odyssey](https://github.com/exelix11/OdysseyEditor) and [other modules](https://github.com/exelix11/EditorCore-Examples) as examples
 
 ## GameModule implementation
