@@ -19,7 +19,6 @@ class MyExtension: ExtensionManifest
 	public string ExtraText => null;
 
 	public IMenuExtension MenuExt => null
-	public IClipboardExtension ClipboardExt => null;
 
 	public bool HasGameModule => false;
 	public IGameModule GetNewGameModule() => null;
@@ -32,13 +31,9 @@ class MyExtension: ExtensionManifest
 }
 ```
 The manifest doesn't need to be public as it will be loaded through reflection. You can include multiple manifests but it's not recommended. \
-This class will be instantiated once and shared among multiple editor windows, this means that Handlers, ClipboardExt and MenuExt may be called multiple times, to reduce the memory usage it's adviced to use instantiate only once the values. Unused properties can be left null. Examples from ByamlExt.cs: 
+Each property must return a new class : 
 ```
-public IFileHander[] Handlers { get; } = new IFileHander[] { new BymlFileHandler() };
+public IFileHander[] Handlers => new IFileHander[] { new BymlFileHandler() };
+public IMenuExtension MenuExt => new MyMenuExtension();
 ```
-or
-```
-MenuExt _menuExt = new MenuExt();
-public IMenuExtension MenuExt => _menuExt;
-```
-GetNewGameModule() instead must return a new module every time as it has to keep a reference to its main form
+this is because controls can't be shared among multiple forms.
