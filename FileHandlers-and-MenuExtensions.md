@@ -25,7 +25,7 @@ class MyFileHandler : IFileHander
 ```
 When your class is completed you just need to add it to the manifest:
 ```
-public IFileHander[] Handlers { get; } = new IFileHander[] { new MyFileHandler() };
+public IFileHander[] Handlers => new IFileHander[] { new MyFileHandler() };
 ```
 
 # MenuExtensions
@@ -47,4 +47,4 @@ class MenuExt : IMenuExtension
 	}
 }
 ```
-the unused arrays can be left with a null value
+the unused arrays can be set to null
